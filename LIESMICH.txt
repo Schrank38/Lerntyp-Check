@@ -1,0 +1,31 @@
+Lerntyp-Check – Self-Assessment-App (DLAMSD02, Aufgabenstellung 1)
+====================================================================
+
+Voraussetzungen: macOS mit Xcode 16 oder neuer (Swift 6).
+Mindest-iOS der App: 17.0. Sprachmodus: Swift 6 (Strict Concurrency).
+Architektur: MVVM mit @Observable (Observation-Framework) und @MainActor.
+
+So startest du die App:
+1. ZIP-Datei entpacken (Doppelklick).
+2. "SelfAssessment.xcodeproj" per Doppelklick öffnen.
+3. Oben in der Leiste als Ziel einen iPhone-Simulator auswählen (z. B. "iPhone 15").
+4. Auf den Play-Button (▶) klicken oder Cmd + R drücken.
+
+Für ein echtes iPhone: Projekt > Target "SelfAssessment" > "Signing & Capabilities"
+> unter "Team" deine Apple-ID auswählen. Ggf. die Bundle-ID ändern.
+
+Screenshots für den Bericht: im Simulator Cmd + S.
+
+Unit-Tests (Swift Testing) ausführen: Cmd + U.
+Ergebnisse im Test-Navigator (Cmd + 6) - gut als Screenshot für den Bericht.
+
+Aufbau (MVVM):
+- SelfAssessmentApp.swift   Einstiegspunkt (@main)
+- Models.swift              Lerntypen, Fragetypen, Antworten, Ergebnis
+- QuestionCatalog.swift     Fragenkatalog (10 Fragen, 4 Fragetypen)
+- AssessmentViewModel.swift Navigation, Antworten, Auswertung, Speicherung
+- ContentView.swift         NavigationStack (Start -> Fragen -> Ergebnis)
+- IntroView.swift           Einleitender Screen mit Zielsetzung
+- QuestionView.swift        Frage-Screens (Einfach-/Mehrfachauswahl, Slider, Text)
+- ResultView.swift          Ergebnis mit Prozentbalken, Tipps, Teilen
+- SelfAssessmentTests/AssessmentLogicTests.swift  5 Unit-Tests (Swift Testing)
